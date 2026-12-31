@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "VietProcure: Chạy ứng dụng (python start.py)",
+      "type": "shell",
+      "command": "python",
+      "args": ["start.py"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: Backend (FastAPI --reload :8000)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\uvicorn.exe",
+      "args": ["app.main:app", "--reload", "--port", "8000"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "dev"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: Frontend (Vite Hot Reload :5173)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "dev"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "VietProcure: Chạy Dev Mode (Backend + Frontend)",
+      "dependsOn": [
+        "Dev: Backend (FastAPI --reload :8000)",
+        "Dev: Frontend (Vite Hot Reload :5173)"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: Build Production (dist)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Chạy kiểm thử (pytest)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\pytest.exe",
+      "args": ["-v"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
